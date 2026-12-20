@@ -124,24 +124,29 @@ export default function Page() {
 
   const setThreadData = async function (post_id) {
     try{
-      //const item = await threadFetch({ data: {chatPostId: post_id} });
+      const sendData = {chat_post_id: Number(post_id)}
+      console.log(sendData);
       const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_thread_list", {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({chat_post_id: post_id})
+        body: JSON.stringify(sendData)
       });
       if (!response.ok) {
         throw new Error(`HTTPエラー! ステータス: ${response.status}`);
       }
       const result = await response.json();
       console.log('成功:', result);
-      if(result.ret < 0){
+      const json2 = JSON.parse(result.data)
+      console.log("#json2");
+      console.log(json2);
+      if(json2.ret < 0){
         console.log("ret=", result.ret)
         return;
       }      
-      const json1 = JSON.parse(result.data)
+      //return;
+      const json1 = JSON.parse(json2.data)
       console.log(json1)
       const item = [];
       const target = [];
@@ -368,9 +373,10 @@ export default function Page() {
     const newReply: ReplyItem = {
       chat_id: chatId,
       user_id: userId, 
-      chat_post_id: selectedPost.id,
+      chat_post_id: Number(selectedPost.id),
       body: trimmed,
     };
+    console.log(newReply);
     try{
       const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_thread_add", {
         method: 'POST',

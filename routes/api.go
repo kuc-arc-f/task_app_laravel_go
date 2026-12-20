@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/handlers/ApiChatThread"
 	"app/handlers/ApiChatPost"
 	"app/handlers/ApiChat"
 	"app/handlers/ApiTaskItem"
@@ -27,6 +28,8 @@ func API(route *routing.Router, cfg *config.Config) {
 	route.Post("/chat_list", ApiChat.List)
 	route.Post("/chat_post_add", ApiChatPost.Add)
 	route.Post("/chat_post_list", ApiChatPost.List)
+	route.Post("/chat_thread_add", ApiChatThread.Add)
+	route.Post("/chat_thread_list", ApiChatThread.List)
 }
 
 func version(*web.Request) *web.Response {
