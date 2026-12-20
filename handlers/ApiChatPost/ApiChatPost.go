@@ -160,3 +160,42 @@ func List(r *web.Request) *web.Response {
     }
     return web.JSON(map[string]string{"data": string(json1)})
 }
+
+func Delete(r *web.Request) *web.Response {
+    fmt.Printf("# Delete-start \n")
+    var outData = OutputRes{Ret: -1, Message: "", Data: ""}
+    req, err := r.JSON[DeleteReq]()
+    if err != nil {
+        return web.Fail(err)
+    }
+    fmt.Printf("id=%v\n", req.Id)
+    err = task.Run(r,
+        func(ctx context.Context) (err error) {
+            _, err = db.Exec(ctx, 
+            `DELETE FROM chat_post 
+            WHERE id = ?`, 
+             req.Id)
+            if err != nil {
+                fmt.Printf("err%v\n", err)
+                return err
+            }
+            return err
+        },
+    )
+    if err != nil {
+        outData = OutputRes{Ret: -1, Message: "server error", Data: ""}
+        json1, err := json.Marshal(outData)
+        if err != nil {
+            fmt.Println("server error", err)
+            return web.Fail(err)
+        }
+        return web.JSON(map[string]string{"data": string(json1)})         
+    }
+    outData = OutputRes{Ret: 1, Message: "", Data: ""}
+    json1, err := json.Marshal(outData)
+    if err != nil {
+        fmt.Println("encode error:", err)
+        return web.Fail(err)
+    }
+    return web.JSON(map[string]string{"data": string(json1)})
+}

@@ -145,7 +145,6 @@ export default function Page() {
         console.log("ret=", result.ret)
         return;
       }      
-      //return;
       const json1 = JSON.parse(json2.data)
       console.log(json1)
       const item = [];
@@ -399,16 +398,19 @@ export default function Page() {
   };
 
   const handleDeletePost = async (postId: number, e: React.MouseEvent) => {
+    console.log("#handleDeletePost")
     e.stopPropagation();
     const isOk = confirm("delete ok ?");
     if (isOk === false) { return; }
     try{
+      const sendData = {id: Number(postId)}
+      console.log(sendData)
       const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_post_delete", {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({chat_post_id: postId})
+        body: JSON.stringify(sendData)
       });
       if (!response.ok) {
         throw new Error(`HTTPエラー! ステータス: ${response.status}`);

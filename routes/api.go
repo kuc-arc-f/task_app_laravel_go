@@ -28,6 +28,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	route.Post("/chat_list", ApiChat.List)
 	route.Post("/chat_post_add", ApiChatPost.Add)
 	route.Post("/chat_post_list", ApiChatPost.List)
+	route.Post("/chat_post_delete", ApiChatPost.Delete)
 	route.Post("/chat_thread_add", ApiChatThread.Add)
 	route.Post("/chat_thread_list", ApiChatThread.List)
 }
