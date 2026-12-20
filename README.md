@@ -38,4 +38,9 @@ Laravel Go , Task App example
 DATABASE_URL=postgres://root:admin@localhost:5432/mydb
 ```
 
+***
+### blog
+
+https://zenn.dev/knaka0209/scraps/bc6b225d1f70b5
+
 
