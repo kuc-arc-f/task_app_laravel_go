@@ -13,7 +13,7 @@
 Laravel Go , Task App example
 
 * PostgreSQL DB
-* go version go1.27.0 linux/amd64
+* go version go1.26.1 linux/amd64
 * Linux
 
 ***
