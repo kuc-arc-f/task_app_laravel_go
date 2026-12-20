@@ -428,12 +428,14 @@ export default function Page() {
     console.log("#handleDeleteReply=" + replyId);
     console.log("#selectedPostId=" + selectedPostId);
     try{
+      const sedData = {id: Number(replyId)}
+      console.log(sedData)
       const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_thread_delete", {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({id: replyId})
+        body: JSON.stringify(sedData)
       });
       if (!response.ok) {
         throw new Error(`HTTPエラー! ステータス: ${response.status}`);

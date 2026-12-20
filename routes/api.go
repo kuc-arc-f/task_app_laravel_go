@@ -31,6 +31,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	route.Post("/chat_post_delete", ApiChatPost.Delete)
 	route.Post("/chat_thread_add", ApiChatThread.Add)
 	route.Post("/chat_thread_list", ApiChatThread.List)
+	route.Post("/chat_thread_delete", ApiChatThread.Delete)
 }
 
 func version(*web.Request) *web.Response {
