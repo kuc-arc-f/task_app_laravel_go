@@ -18,6 +18,7 @@ import (
 )
 
 type NewPost struct {
+    Name     string `json:"name"`
     Email     string `json:"email"`
     Password  string `json:"password"`
 }
@@ -90,12 +91,13 @@ func Add(r *web.Request) *web.Response {
     if err != nil {
         return web.Fail(err)
     }
+    fmt.Printf("Name=%s\n", user.Name)
     fmt.Printf("Email=%s\n", user.Email)
     fmt.Printf("Password=%s\n", user.Password)
     email, ok := normEmail(user.Email)
     fmt.Printf("email=%s\n", email)
     if !ok {
-        outData = OutputRes{Ret: -1, Message: "", Data: ""}
+        outData = OutputRes{Ret: -1, Message: "error, email or password", Data: ""}
         json1, err := json.Marshal(outData)
         if err != nil {
             fmt.Println("error, email", err)
@@ -126,7 +128,7 @@ func Add(r *web.Request) *web.Response {
     err = task.Run(r,
         func(ctx context.Context) (err error) {
             _, err = db.Exec(ctx, 
-            "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)", email , email, hash)
+            "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)", user.Name , email, hash)
             if err != nil {
                 fmt.Printf("err%v\n", err)
                 return err

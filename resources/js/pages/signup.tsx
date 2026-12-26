@@ -1,22 +1,18 @@
 import React, { useState , useEffect } from 'react';
 import { User, Mail, Lock } from "lucide-react";
+
 import LibAuth from '../lib/LibAuth'
 import Config from '../config'
 import Head from "../components/Head";
 
-
 export default function Page() {
   const [formData, setFormData] = useState({
     email: "",
+    name: "",
     password: "",
-  });  
+  });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errMsg, setErrMsg] = useState("");
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
 
   const apiHandle = async function(path, body){
     const r = await fetch(path, {
@@ -28,29 +24,38 @@ export default function Page() {
     if (!r.ok) throw new Error(data.error || 'エラー');
     return data;    
   }
-  const say = (m) => { $('msg').textContent = m || ''; };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = async(e: React.FormEvent) => {
     e.preventDefault();
     // 登録処理のモック
     console.log("Registered user data:", formData);
-    setErrMsg("")
     try{
+      console.log("Registered user data:", formData);
+      setErrMsg("")
+      const send = { 
+        name: formData.name,
+        email: formData.email , password: formData.password 
+      }
       const resp  = await apiHandle('/api/register', 
-        { email: formData.email , password: formData.password }
+        send
       );
-      console.log(resp);
-      if(resp.data){
-        const resData = JSON.parse(resp.data)
-        console.log(resData);
-        if(resData.ret < 0){
-          alert("error")
-          setErrMsg(resData.message)
-          return
-        }
+      console.log("#resp");
+      console.log(resp.data);
+      const json1 = JSON.parse(resp.data)
+      console.log("#json1");
+      console.log(json1);
+      //return;
+      if(json1.ret < 0){
+        setErrMsg(json1.message)
+        alert("error");
+      }else{
         location.href = "/login";
       }
-      return;
     }catch(e){console.log(e)}
     return;
     setIsSubmitted(true);
@@ -58,8 +63,7 @@ export default function Page() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4 font-sans text-slate-900">
-      <Head />
-      <div className="my-4 w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="px-8 pt-8 pb-6 border-b border-slate-100">
           <h1 className="text-2xl font-semibold tracking-tight text-center">
             Signup
@@ -93,6 +97,25 @@ export default function Page() {
         ) : (
           <form onSubmit={handleSubmit} className="p-8 space-y-5 flex flex-col">
             <div className="space-y-1.5 flex flex-col">
+              <div className="space-y-1.5 flex flex-col">
+                <label htmlFor="name" className="text-sm font-medium text-slate-700">
+                  Name
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  </div>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full pl-10 pr-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow"
+                    placeholder="John"
+                  />
+                </div>
+              </div>              
               <label htmlFor="email" className="text-sm font-medium text-slate-700">
                 メールアドレス
               </label>
@@ -133,14 +156,15 @@ export default function Page() {
                 />
               </div>
             </div>
-            {/* error-text */}
-            <div>  
-              {(errMsg !=="") ? (<div className="text-red-600">
-                {errMsg}
-              </div>
-              ):(<></>)}
-            </div>
+
             <div className="pt-2">
+              {/* error-text */}
+              <div>  
+                {(errMsg !=="") ? (<div className="text-red-600">
+                  {errMsg}
+                </div>
+                ):(<></>)}
+              </div>            
               <button
                 type="submit"
                 className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 transition-colors"
@@ -156,6 +180,5 @@ export default function Page() {
         © 2026 Your Company. All rights reserved.
       </p>
     </div>
-  );
+  );  
 }
-
